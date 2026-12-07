@@ -1,0 +1,28 @@
+{
+  "name": "ai-engineering-lab",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/DanilZharkovTS/ai-engineering-lab.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/DanilZharkovTS/ai-engineering-lab/issues"
+  },
+  "homepage": "https://github.com/DanilZharkovTS/ai-engineering-lab#readme",
+  "dependencies": {
+    "@prisma/client": "^7.10.1",
+    "dotenv": "^18.0.10"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "prisma": "^7.10.1"
+  }
+}

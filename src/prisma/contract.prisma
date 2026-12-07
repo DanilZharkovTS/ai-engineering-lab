@@ -1,0 +1,31 @@
+// use prisma-8
+
+model Document {
+  id          String          @id @onCreate(uuid())
+  title       String
+  description String?
+  content     String
+  type        String          @default("document")
+  source      String?
+  sourceUrl   String?
+  metadata    Json(storage: jsonb)?
+  isActive    Boolean         @default(true)
+  createdAt   DateTime        @default(now())
+  updatedAt   DateTime        @onCreate(now()) @onUpdate(now())
+  chunks      DocumentChunk[]
+}
+
+model DocumentChunk {
+  id         String                  @id @onCreate(uuid())
+  documentId String
+  document   Document                @relation(fields: [documentId], references: [id], onDelete: Cascade)
+  content    String
+  chunkIndex Int
+  embedding  pgvector.Vector(length: 768)?
+  metadata   Json(storage: jsonb)?
+  createdAt  DateTime                @default(now())
+  updatedAt  DateTime                @onCreate(now()) @onUpdate(now())
+
+  @@unique([documentId, chunkIndex])
+  @@index([documentId])
+}

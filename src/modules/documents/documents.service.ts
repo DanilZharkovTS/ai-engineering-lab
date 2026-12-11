@@ -88,7 +88,7 @@ export const documentsService = {
 
       User question:
       ${data.query}`
-
+    
     const response = await ai.models.generateContent({
       model: 'gemini-3.5-flash-lite',
       contents: prompt,

@@ -10,3 +10,9 @@ export const createDocumentSchema = z.object({
 });
 
 export type CreateDocumentInput = z.infer<typeof createDocumentSchema>;
+
+export const askDocumentsSchema = z.object({
+  query: z.string().trim().min(1, 'Query is required'),
+});
+
+export type AskDocumentsInput = z.infer<typeof askDocumentsSchema>;

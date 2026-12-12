@@ -1,5 +1,5 @@
-import type { NextFunction, Request, Response } from 'express';
-import { documentsService } from './documents.service';
+import type { NextFunction, Request, Response } from "express";
+import { documentsService } from "./documents.service";
 
 export const documentsController = {
   async create(req: Request, res: Response, next: NextFunction) {

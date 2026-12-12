@@ -1,15 +1,15 @@
-import 'dotenv/config';
-import { db } from './db';
-import { documentsService } from '../modules/documents/documents.service';
-import type { CreateDocumentInput } from '../modules/documents/documents.schema';
+import "dotenv/config";
+import { db } from "./db";
+import { documentsService } from "../modules/documents/documents.service";
+import type { CreateDocumentInput } from "../modules/documents/documents.schema";
 
 const sampleDocuments: CreateDocumentInput[] = [
   {
-    title: 'Retrieval-Augmented Generation (RAG) Architecture Guide',
-    type: 'guide',
-    source: 'internal-docs',
+    title: "Retrieval-Augmented Generation (RAG) Architecture Guide",
+    type: "guide",
+    source: "internal-docs",
     description:
-      'A comprehensive overview of Retrieval-Augmented Generation (RAG) pipelines, document chunking strategies, vector embeddings with pgvector, cosine similarity search, and prompt grounding techniques for production AI applications.',
+      "A comprehensive overview of Retrieval-Augmented Generation (RAG) pipelines, document chunking strategies, vector embeddings with pgvector, cosine similarity search, and prompt grounding techniques for production AI applications.",
     content: `Retrieval-Augmented Generation, commonly known as RAG, is an architectural pattern that combines large language models with external knowledge retrieval. Instead of relying solely on parametric knowledge memorized during pre-training, a RAG system retrieves relevant context from a database at query time and injects that context into the model prompt. This approach dramatically reduces hallucinations, enables answers over private or rapidly changing data, and allows teams to cite exact source passages without fine-tuning the underlying model.
 
 The ingestion pipeline is the foundation of any reliable RAG application. When a new document arrives, it is normalized into clean text and split into smaller, semantically coherent segments called chunks. Chunk size is a critical trade-off: if chunks are too large, irrelevant noise dilutes the embedding vector and wastes context window tokens; if chunks are too small, individual sentences lose surrounding context and become ambiguous. A common starting point is 300 to 500 words per chunk, often with a small overlap of 50 words between adjacent chunks so that ideas spanning a boundary remain intact. Metadata such as document title, section type, source URL, and chunk index should always be stored alongside each chunk to support filtering and attribution.
@@ -21,11 +21,11 @@ At query time, the user question is embedded with the same model, preferably usi
 Evaluating and iterating on a RAG pipeline requires measuring both retrieval quality and generation faithfulness. Retrieval metrics such as Recall@K and Mean Reciprocal Rank verify whether the right chunks appear in the top results, while generation checks ensure the final response stays grounded in those chunks. Adding hybrid search—combining pgvector semantic similarity with PostgreSQL full-text search using tsvector and tsquery—further improves recall when users search for exact identifiers, error codes, or product names. Together, clean chunking, consistent embeddings, transactional storage, and strict prompt grounding form a production-ready RAG foundation.`,
   },
   {
-    title: 'PostgreSQL Indexing, pgvector Tuning, and Query Performance',
-    type: 'article',
-    source: 'engineering-blog',
+    title: "PostgreSQL Indexing, pgvector Tuning, and Query Performance",
+    type: "article",
+    source: "engineering-blog",
     description:
-      'Deep dive into PostgreSQL indexing internals, B-tree vs GIN vs HNSW vector indexes, EXPLAIN ANALYZE diagnostics, connection pooling, and transactional consistency for high-throughput Node.js backends.',
+      "Deep dive into PostgreSQL indexing internals, B-tree vs GIN vs HNSW vector indexes, EXPLAIN ANALYZE diagnostics, connection pooling, and transactional consistency for high-throughput Node.js backends.",
     content: `PostgreSQL is one of the most versatile relational databases available, capable of serving transactional workloads, JSONB document queries, full-text search, and vector similarity search within a single engine. Understanding how PostgreSQL executes queries and chooses indexes is essential when scaling an application from a few thousand rows to tens of millions. Whenever a query feels slow, the first diagnostic step should be running EXPLAIN (ANALYZE, BUFFERS) to inspect whether the planner selected a sequential scan, an index scan, or an index-only scan, and to compare estimated row counts against actual row counts.
 
 The default B-tree index handles equality and range predicates on scalar columns such as UUIDs, timestamps, foreign keys, and composite unique constraints. For example, indexing (documentId, chunkIndex) enforces uniqueness per document while accelerating ordered chunk lookups. However, B-tree indexes cannot accelerate containment queries on JSONB columns or array membership checks. For JSONB metadata columns, a GIN (Generalized Inverted Index) enables fast lookups using the @> containment operator, though it comes with higher write amplification during bulk inserts.
@@ -37,11 +37,11 @@ Connection management is equally important in Node.js services. Each PostgreSQL 
 Finally, keep schema migrations disciplined and reproducible. Explicit, versioned migrations ensure that staging and production environments share identical column types—such as TIMESTAMPTZ for UTC-safe timestamps, JSONB for structured metadata, and vector(768) for fixed-length embeddings. Monitoring slow queries via pg_stat_statements alongside pool wait times provides early warning before bottlenecks affect end users.`,
   },
   {
-    title: 'Node.js and TypeScript Backend Architecture Best Practices',
-    type: 'guide',
-    source: 'internal-docs',
+    title: "Node.js and TypeScript Backend Architecture Best Practices",
+    type: "guide",
+    source: "internal-docs",
     description:
-      'Practical guidelines for structuring modular Express and TypeScript APIs with clear separation between routes, validation middleware, controllers, services, and repositories.',
+      "Practical guidelines for structuring modular Express and TypeScript APIs with clear separation between routes, validation middleware, controllers, services, and repositories.",
     content: `A maintainable Node.js and TypeScript backend relies on clear module boundaries and predictable data flow. Organizing code by domain feature—such as placing documents.routes.ts, documents.middleware.ts, documents.controller.ts, documents.service.ts, documents.repo.ts, and documents.schema.ts inside src/modules/documents—keeps related logic together as the codebase grows. Each layer has a single responsibility, making the application easier to test, refactor, and reason about.
 
 At the boundary of the application, HTTP routes should remain thin and declarative. A route file maps an HTTP method and path to a validation middleware and a controller handler. Request validation belongs in middleware using a schema library like Zod. By parsing req.body with safeParse and reassigning req.body = parsed.data, the middleware guarantees that downstream controllers receive strictly typed, trimmed, and sanitized payloads with any unexpected extra properties stripped out. If validation fails, the middleware immediately responds with HTTP 400 and structured field errors, preventing invalid data from ever reaching business logic.
@@ -53,11 +53,11 @@ The service layer orchestrates use cases across repositories, external SDKs, and
 TypeScript strict mode ties all of these layers together. Inferring DTO types directly from Zod schemas with z.infer eliminates drift between runtime validation and compile-time types. Likewise, deriving database input types from the generated data contract catches field typos and dimension mismatches at build time rather than in production. Combined with a centralized error handler and graceful shutdown hooks for closing database pools, this layered architecture scales cleanly from small prototypes to production services.`,
   },
   {
-    title: 'AI Agents, Tool Calling, and Structured Outputs in Production',
-    type: 'article',
-    source: 'ai-notes',
+    title: "AI Agents, Tool Calling, and Structured Outputs in Production",
+    type: "article",
+    source: "ai-notes",
     description:
-      'Overview of building reliable AI agents with Gemini, designing deterministic tool schemas, handling retries and rate limits, and combining structured JSON outputs with RAG.',
+      "Overview of building reliable AI agents with Gemini, designing deterministic tool schemas, handling retries and rate limits, and combining structured JSON outputs with RAG.",
     content: `Modern AI applications increasingly go beyond single-turn text completion by integrating tool calling, structured outputs, and multi-step agent loops. When a language model is given well-defined tools—such as searching a vector database, fetching a user record, or querying an external API—it can decide at runtime which information it needs before synthesizing a final answer. However, giving a model autonomy introduces new failure modes around schema adherence, latency, infinite loops, and error recovery that engineers must handle explicitly.
 
 Tool definitions act as the API contract between your backend and the model. Every tool should have a concise, unambiguous name, a clear description explaining when to use it and when not to use it, and a strict parameter schema. Ambiguous descriptions cause models to invoke the wrong tool or omit required arguments. When a model emits a tool call, the backend executes the corresponding function deterministically, validates its arguments, and returns either the structured result or a clear, actionable error message so the model can self-correct on the next turn.
@@ -69,11 +69,11 @@ Reliability in production also requires defensive handling of external AI provid
 Finally, combining RAG with tool calling gives agents grounded access to private knowledge bases. Rather than stuffing entire manuals into every system prompt, the agent can invoke a document search tool with targeted queries, inspect the returned chunks, and synthesize a concise answer backed by verified sources.`,
   },
   {
-    title: 'Dockerizing Node.js Services with PostgreSQL and pgvector',
-    type: 'guide',
-    source: 'devops-handbook',
+    title: "Dockerizing Node.js Services with PostgreSQL and pgvector",
+    type: "guide",
+    source: "devops-handbook",
     description:
-      'Step-by-step guide to containerizing a TypeScript Node.js API alongside a PostgreSQL + pgvector database using Docker Compose, health checks, and environment configuration.',
+      "Step-by-step guide to containerizing a TypeScript Node.js API alongside a PostgreSQL + pgvector database using Docker Compose, health checks, and environment configuration.",
     content: `Containerizing a Node.js and PostgreSQL application with Docker ensures that every developer and deployment environment runs the exact same database version, extensions, and Node runtime. For AI engineering projects that rely on pgvector, using the official pgvector/pgvector Docker image—such as pgvector/pgvector:pg17—eliminates manual C extension compilation across macOS, Linux, and CI runners. Mounting a named Docker volume to /var/lib/postgresql/data preserves database state across container restarts while keeping local setup reproducible.
 
 A clean Docker Compose setup defines at least two services: the PostgreSQL database with pgvector preinstalled, and the Node.js application service. Including a healthcheck on the database service using pg_isready ensures that the API container waits until PostgreSQL is ready to accept TCP connections before running migrations or starting the HTTP server. Environment variables such as DATABASE_URL, PORT, and GEMINI_API_KEY should be injected via an .env file or secret manager rather than baked into Docker images.
@@ -85,19 +85,21 @@ In production, graceful shutdown handling is essential when orchestrators like K
 ];
 
 async function seed() {
-  console.log(`Seeding ${sampleDocuments.length} documents with chunks and embeddings...`);
+  console.log(
+    `Seeding ${sampleDocuments.length} documents with chunks and embeddings...`,
+  );
 
   for (const doc of sampleDocuments) {
     const created = await documentsService.create(doc);
     console.log(`Created document "${created.title}" (${created.id})`);
   }
 
-  console.log('Seed completed successfully.');
+  console.log("Seed completed successfully.");
 }
 
 seed()
   .catch((error) => {
-    console.error('Seed failed:', error);
+    console.error("Seed failed:", error);
     process.exitCode = 1;
   })
   .finally(async () => {
